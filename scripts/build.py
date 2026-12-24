@@ -26,6 +26,7 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, nargs="?")
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--variant-output", type=Path)
     parser.add_argument("--appareil", choices=["cuisiniere", "four", "cheminee"])
     parser.add_argument("--energie", choices=["bois", "charbon-mineral", "gaz", "electricite"])
     parser.add_argument("--materiau", choices=["fonte", "inox"])
@@ -42,6 +43,8 @@ if __name__ == "__main__":
                 config[key.strip()] = value.strip()
         args.source = (local / config["source"]).resolve()
         args.output = (local / config["sortie"]).resolve()
+    if args.variant_output:
+        args.output = (local / args.variant_output).resolve()
     if not args.source or not args.output:
         parser.error("Source et sortie requises")
     if not args.source.resolve().is_relative_to(local) or not args.output.resolve().is_relative_to(local):
@@ -58,7 +61,7 @@ if __name__ == "__main__":
         }
         if energie not in allowed[materiau].get(appareil, set()):
             parser.error("Configuration non retenue dans le référentiel")
-        module = "appareils/cheminee/bois.md" if appareil == "cheminee" else f"appareils/{appareil}/regulation.md"
+        module = "appareils/cheminee/bois.md" if appareil == "cheminee" else f"appareils/{appareil}/{energie}.md"
         source = source.replace("{{ include:cuisson/mijotage.md }}", "## Mode de cuisson choisi\n\n" + f"{appareil.capitalize()} · {energie} · {materiau}\n\n" + "{{ include:" + module + " }}\n\n{{ include:securite/combustibles.md }}")
     result = render(source, args.library.resolve(), local=local)
     def variable(match):
