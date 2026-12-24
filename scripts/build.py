@@ -1,5 +1,6 @@
 import argparse
 import re
+import json
 from pathlib import Path
 
 PATTERN = re.compile(r"\{\{\s*include:\s*([^{}]+?)\s*\}\}")
@@ -55,10 +56,7 @@ if __name__ == "__main__":
         if not all(selection):
             parser.error("Préciser appareil, énergie et matériau ensemble")
         appareil, energie, materiau = selection
-        allowed = {
-            "fonte": {"cuisiniere": {"bois", "charbon-mineral"}, "four": {"bois", "charbon-mineral", "gaz", "electricite"}, "cheminee": {"bois"}},
-            "inox": {"cuisiniere": {"bois", "charbon-mineral", "gaz", "electricite"}, "four": {"bois", "charbon-mineral", "gaz", "electricite"}}
-        }
+        allowed = json.loads((args.library / "appareils/compatibilites.json").read_text(encoding="utf-8"))["mijotage"]
         if energie not in allowed[materiau].get(appareil, set()):
             parser.error("Configuration non retenue dans le référentiel")
         module = "appareils/cheminee/bois.md" if appareil == "cheminee" else f"appareils/{appareil}/{energie}.md"
@@ -73,4 +71,5 @@ if __name__ == "__main__":
     result = re.sub(r"\n(?:[ \t]*\n){2,}", "\n\n", result)
     if "{{ var:" in result:
         raise ValueError("Paramètre non résolu")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(result.rstrip() + "\n", encoding="utf-8")
