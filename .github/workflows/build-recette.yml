@@ -1,0 +1,29 @@
+name: Génération culinaire commune
+on:
+  workflow_call:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/checkout@v4
+        with:
+          repository: francois-vallin/cuisine-commune
+          ref: main
+          path: .cuisine-commune
+          persist-credentials: false
+      - run: |
+          python3 .cuisine-commune/scripts/build.py sources/recette.md recette-complete.md
+          git -C .cuisine-commune rev-parse HEAD > cuisine-commune.lock
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recette-complete.md cuisine-commune.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "Actualiser la recette complète et sa dépendance"
+            git push
+          fi
