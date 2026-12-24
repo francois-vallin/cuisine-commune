@@ -1,0 +1,14 @@
+mijotage:
+  fonte:
+    cuisiniere: [bois, charbon-mineral]
+    four: [bois, charbon-mineral, gaz, electricite]
+    cheminee: [bois]
+  inox:
+    cuisiniere: [bois, charbon-mineral, gaz, electricite]
+    four: [bois, charbon-mineral, gaz, electricite]
+appareils:
+  cuisiniere: [bois, charbon-mineral, gaz, electricite]
+  four: [bois, charbon-mineral, gaz, electricite]
+  barbecue: [bois, charbon-de-bois, gaz, electricite]
+  plancha: [bois, charbon-de-bois, gaz, electricite]
+  cheminee: [bois]
