@@ -27,3 +27,7 @@ Les sources Markdown utilisent `{{ include:chemin.md }}`. Le moteur `scripts/bui
 ## État stable
 
 Les cinq recettes ont été générées avec succès et contrôlées le 24 décembre 2026. Les quantités restent dans les ingrédients Markdown. Les licences existantes sont conservées ; aucune nouvelle licence n’est attribuée sans décision du propriétaire.
+
+## Paramètres culinaires
+
+Les directives `{{ var:nom }}` utilisent les valeurs textuelles de `recette.yml`, y compris dans les modules communs. Les paramètres absents provoquent une erreur de génération. Les portions et durées sont centralisées ; les quantités des ingrédients ne sont pas recalculées automatiquement.
