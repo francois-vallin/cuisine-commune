@@ -26,6 +26,9 @@ if __name__ == "__main__":
     parser.add_argument("source", type=Path, nargs="?")
     parser.add_argument("output", type=Path, nargs="?")
     parser.add_argument("--config", type=Path)
+    parser.add_argument("--appareil", choices=["cuisiniere", "four", "cheminee"])
+    parser.add_argument("--energie", choices=["bois", "charbon-mineral", "gaz", "electricite"])
+    parser.add_argument("--materiau", choices=["fonte", "inox"])
     parser.add_argument("--library", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     local = Path.cwd().resolve()
@@ -43,7 +46,21 @@ if __name__ == "__main__":
         parser.error("Source et sortie requises")
     if not args.source.resolve().is_relative_to(local) or not args.output.resolve().is_relative_to(local):
         raise ValueError("Chemin hors dépôt")
-    result = render(args.source.read_text(encoding="utf-8"), args.library.resolve(), local=local)
+    source = args.source.read_text(encoding="utf-8")
+    selection = (args.appareil, args.energie, args.materiau)
+    if any(selection):
+        if not all(selection):
+            parser.error("Préciser appareil, énergie et matériau ensemble")
+        appareil, energie, materiau = selection
+        allowed = {
+            "fonte": {"cuisiniere": {"bois", "charbon-mineral"}, "four": {"bois", "charbon-mineral", "gaz", "electricite"}, "cheminee": {"bois"}},
+            "inox": {"cuisiniere": {"bois", "charbon-mineral", "gaz", "electricite"}, "four": {"bois", "charbon-mineral", "gaz", "electricite"}}
+        }
+        if energie not in allowed[materiau].get(appareil, set()):
+            parser.error("Configuration non retenue dans le référentiel")
+        module = "appareils/cheminee/bois.md" if appareil == "cheminee" else f"appareils/{appareil}/regulation.md"
+        source = source.replace("{{ include:cuisson/mijotage.md }}", "## Mode de cuisson choisi\n\n" + f"{appareil.capitalize()} · {energie} · {materiau}\n\n" + "{{ include:" + module + " }}\n\n{{ include:securite/combustibles.md }}")
+    result = render(source, args.library.resolve(), local=local)
     def variable(match):
         key = match.group(1).strip()
         if key not in config:
