@@ -1,0 +1,1 @@
+Respecter la chaîne du froid et éviter les contaminations croisées. Pour le sanglier, privilégier une viande contrôlée pour les trichines ; la marinade et la congélation domestique ne garantissent pas leur élimination. Vérifier la température à cœur prévue par la recette avec une sonde.
