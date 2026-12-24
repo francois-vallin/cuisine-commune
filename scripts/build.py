@@ -62,6 +62,11 @@ if __name__ == "__main__":
         module = "appareils/cheminee/bois.md" if appareil == "cheminee" else f"appareils/{appareil}/{energie}.md"
         source = source.replace("{{ include:cuisson/mijotage.md }}", "## Mode de cuisson choisi\n\n" + f"{appareil.capitalize()} · {energie} · {materiau}\n\n" + "{{ include:" + module + " }}\n\n{{ include:securite/combustibles.md }}")
     result = render(source, args.library.resolve(), local=local)
+    if all(selection):
+        result = result.replace("(variantes/README.md)", "(README.md)")
+        result = result.replace("Cocotte en fonte ou récipient inox avec couvercle, selon le mode de cuisson.", "Cocotte en fonte avec couvercle adaptée à l'appareil." if materiau == "fonte" else "Récipient inox avec couvercle adapté à l'appareil.")
+        labels = {"cheminee": "Cheminée", "cuisiniere": "Cuisinière", "four": "Four", "charbon-mineral": "charbon minéral", "electricite": "électricité"}
+        result = result.replace(f"{appareil.capitalize()} · {energie} · {materiau}", f"{labels.get(appareil, appareil.capitalize())} · {labels.get(energie, energie)} · {materiau}")
     def variable(match):
         key = match.group(1).strip()
         if key not in config:
