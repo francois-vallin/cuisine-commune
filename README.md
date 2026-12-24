@@ -31,3 +31,7 @@ Les cinq recettes ont été générées avec succès et contrôlées le 24 déce
 ## Paramètres culinaires
 
 Les directives `{{ var:nom }}` utilisent les valeurs textuelles de `recette.yml`, y compris dans les modules communs. Les paramètres absents provoquent une erreur de génération. Les portions et durées sont centralisées ; les quantités des ingrédients ne sont pas recalculées automatiquement.
+
+## Référentiel de cuisson
+
+La matrice `appareils/compatibilites.yml` documente les appareils, énergies et 15 configurations de mijotage retenues. `cuisson/mijotage.md` présente ces configurations et inclut les procédures de cuisinière, four, cheminée à bois et sécurité. La matrice est documentaire : le moteur ne filtre pas encore les variantes individuellement.
