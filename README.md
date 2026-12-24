@@ -34,4 +34,4 @@ Les directives `{{ var:nom }}` utilisent les valeurs textuelles de `recette.yml`
 
 ## Référentiel de cuisson
 
-La matrice `appareils/compatibilites.yml` documente les appareils, énergies et 15 configurations de mijotage retenues. `cuisson/mijotage.md` présente ces configurations et inclut les procédures de cuisinière, four, cheminée à bois et sécurité. La matrice est documentaire : le moteur ne filtre pas encore les variantes individuellement.
+La matrice `appareils/compatibilites.yml` documente les appareils, énergies et 15 configurations de mijotage retenues. `cuisson/mijotage.md` présente ces configurations et inclut les procédures de cuisinière, four, cheminée à bois et sécurité. La matrice exécutable est `appareils/compatibilites.json` ; le YAML reste une présentation documentaire. Le script `scripts/variants.py` génère les quinze variantes et leur index dans chaque dépôt.
