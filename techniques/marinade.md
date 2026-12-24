@@ -1,0 +1,1 @@
+Faire mariner au réfrigérateur, dans un récipient alimentaire couvert. Égoutter et éponger la viande avant de la saisir. Réserver la marinade selon la recette et la porter à ébullition avant de poursuivre la cuisson.
