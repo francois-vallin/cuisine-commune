@@ -17,7 +17,7 @@ jobs:
           path: .cuisine-commune
           persist-credentials: false
       - run: |
-          python3 .cuisine-commune/scripts/build.py sources/recette.md recette-complete.md
+          python3 .cuisine-commune/scripts/build.py --config recette.yml
           git -C .cuisine-commune rev-parse HEAD > cuisine-commune.lock
       - run: |
           git config user.name "github-actions[bot]"
