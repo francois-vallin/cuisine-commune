@@ -1,1 +1,1 @@
-Utiliser du charbon adapté à la cuisson dans un appareil prévu à cet effet. Ne jamais utiliser un barbecue ou brasero au charbon dans un espace clos. Respecter les consignes de ventilation et du fabricant.
+Utiliser du charbon adapté à la cuisson.
