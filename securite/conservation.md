@@ -1,0 +1,1 @@
+Répartir rapidement les restes en petites portions dans des récipients propres. Réfrigérer dans les deux heures suivant la cuisson, à 4 °C maximum, et consommer dans les trois jours. Réchauffer uniquement la portion nécessaire jusqu'à ce qu'elle soit bien chaude à cœur (au moins 74 °C). Ne pas laisser refroidir une grande cocotte pendant toute la nuit à température ambiante.
