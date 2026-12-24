@@ -12,7 +12,7 @@ Bibliothèque des cinq recettes traditionnelles de François Vallin.
 
 ## Fonctionnement
 
-Les sources Markdown utilisent `{{ include:chemin.md }}`. Le moteur `scripts/build.py` développe les inclusions depuis la bibliothèque locale et produit un document autonome. Les chemins sont relatifs à la bibliothèque. Les dépendances doivent être épinglées à un commit Git. Ne pas modifier directement les documents générés.
+Les sources Markdown utilisent `{{ include:chemin.md }}`. Le moteur `scripts/build.py` développe les inclusions depuis la bibliothèque locale et produit un document autonome. Les chemins sont relatifs à la bibliothèque. La bibliothèque suit la branche main ; le commit effectivement utilisé est enregistré dans cuisine-commune.lock. Ne pas modifier directement les documents générés.
 
 ## Maintenance
 
@@ -23,3 +23,7 @@ Les sources Markdown utilisent `{{ include:chemin.md }}`. Le moteur `scripts/bui
 - Actualisation lors des modifications locales et chaque lundi à 05 h 23 UTC, ou manuellement via Actions.
 - Les README historiques restent conservés ; la recette complète générée est la référence de lecture actualisée.
 
+
+## État stable
+
+Les cinq recettes ont été générées avec succès et contrôlées le 24 décembre 2026. Les quantités restent dans les ingrédients Markdown. Les licences existantes sont conservées ; aucune nouvelle licence n’est attribuée sans décision du propriétaire.
