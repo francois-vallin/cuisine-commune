@@ -1,0 +1,33 @@
+{
+  "mijotage": {
+    "fonte": {
+      "cuisiniere": [
+        "bois",
+        "charbon-mineral"
+      ],
+      "four": [
+        "bois",
+        "charbon-mineral",
+        "gaz",
+        "electricite"
+      ],
+      "cheminee": [
+        "bois"
+      ]
+    },
+    "inox": {
+      "cuisiniere": [
+        "bois",
+        "charbon-mineral",
+        "gaz",
+        "electricite"
+      ],
+      "four": [
+        "bois",
+        "charbon-mineral",
+        "gaz",
+        "electricite"
+      ]
+    }
+  }
+}
