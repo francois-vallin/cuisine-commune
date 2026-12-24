@@ -1,0 +1,1 @@
+Préparer la marinade dans un récipient alimentaire non réactif, couvert. Maintenir au réfrigérateur à 4 °C maximum. Égoutter et éponger la viande avant la saisie. Ne jamais réutiliser une marinade ayant touché la viande crue sans la porter à ébullition.
