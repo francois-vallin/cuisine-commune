@@ -18,11 +18,12 @@ jobs:
           persist-credentials: false
       - run: |
           python3 .cuisine-commune/scripts/build.py --config recette.yml
+          python3 .cuisine-commune/scripts/variants.py
           git -C .cuisine-commune rev-parse HEAD > cuisine-commune.lock
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add recette-complete.md cuisine-commune.lock
+          git add recette-complete.md cuisine-commune.lock variantes
           if ! git diff --cached --quiet; then
             git commit -m "Actualiser la recette complète et sa dépendance"
             git push
