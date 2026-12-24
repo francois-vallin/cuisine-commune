@@ -29,6 +29,7 @@ if __name__ == "__main__":
     parser.add_argument("--library", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     local = Path.cwd().resolve()
+    config = {}
     if args.config:
         local = args.config.resolve().parent
         config = {}
@@ -43,4 +44,13 @@ if __name__ == "__main__":
     if not args.source.resolve().is_relative_to(local) or not args.output.resolve().is_relative_to(local):
         raise ValueError("Chemin hors dépôt")
     result = render(args.source.read_text(encoding="utf-8"), args.library.resolve(), local=local)
+    def variable(match):
+        key = match.group(1).strip()
+        if key not in config:
+            raise ValueError(f"Paramètre absent : {key}")
+        return config[key]
+    result = re.sub(r"\{\{\s*var:\s*([^{}]+?)\s*\}\}", variable, result)
+    result = re.sub(r"\n(?:[ \t]*\n){2,}", "\n\n", result)
+    if "{{ var:" in result:
+        raise ValueError("Paramètre non résolu")
     args.output.write_text(result.rstrip() + "\n", encoding="utf-8")
